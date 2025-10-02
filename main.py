@@ -7,6 +7,7 @@ def main():
     book = get_book_text("books/frankenstein.txt")
     #print(book)
     word_count = count_words(book)
+    print (word_count)
     return word_count
 
 def count_words(text):
