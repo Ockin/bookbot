@@ -5,7 +5,15 @@ def get_book_text(path_to_file):
 
 def main():
     book = get_book_text("books/frankenstein.txt")
-    print(book)
-    return book
+    #print(book)
+    word_count = count_words(book)
+    return word_count
+
+def count_words(text):
+    words = text.split()
+    num_words = len(words)
+    return num_words
+
+
 
 main()
