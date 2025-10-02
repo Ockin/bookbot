@@ -1,4 +1,6 @@
 from stats import count_words
+from stats import count_chatacters
+from stats import sort_characters
 
 def get_book_text(path_to_file):
     with open(path_to_file) as f:
@@ -9,7 +11,18 @@ def main():
     book = get_book_text("books/frankenstein.txt")
     #print(book)
     word_count = count_words(book)
+    characters = count_chatacters(book)
+    sorted_characters = sort_characters(characters)
+    print("============ BOOKBOT ============")
+    print(f"Analyzing book found at ""books/frankenstein.txt")
+    print("----------- Word Count ----------")
     print (f"Found {word_count} total words")
+    print("--------- Character Count -------")
+    for i in range(len(sorted_characters)):
+        char = sorted_characters[i]
+        if char['char'].isalpha():
+            print(f"{char['char']}: {char['num']}")
+    print("============= END ===============")
     return word_count
 
 
